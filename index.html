@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL LIMITE RP — Descargá el Launcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:     #e63946;
+      --red-dim: #8b1a22;
+      --bg:      #080808;
+      --bg2:     #0f0f0f;
+      --bg3:     #161616;
+      --bg4:     #1e1e1e;
+      --border:  #2a2a2a;
+      --text:    #f0f0f0;
+      --muted:   #666;
+      --green:   #00ff88;
+      --mono:    'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ──────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 80px;
+      overflow: hidden;
+    }
+
+    /* Fondo: rejilla diagonal + viñeta */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(230,57,70,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(230,57,70,.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    /* Destello rojo central */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(230,57,70,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: .75rem;
+      letter-spacing: .2em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 14vw, 10rem);
+      line-height: .92;
+      letter-spacing: .02em;
+      position: relative;
+      color: var(--text);
+    }
+
+    .hero-title span {
+      color: var(--red);
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 420px;
+      position: relative;
+    }
+
+    /* Línea decorativa */
+    .rule {
+      width: 60px;
+      height: 2px;
+      background: var(--red);
+      margin: 28px auto;
+      position: relative;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 40px;
+      position: relative;
+      transition: background .2s, transform .15s;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+    .dl-btn:hover {
+      background: #c1121f;
+      transform: translateY(-2px);
+    }
+    .dl-btn svg { flex-shrink: 0; }
+
+    .dl-meta {
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--muted);
+      position: relative;
+    }
+
+    .server-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 32px;
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--muted);
+      position: relative;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .4; }
+    }
+
+    /* ── PASOS ─────────────────────────────────────────────── */
+    .steps-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 24px;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .2em;
+      color: var(--red);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      text-align: center;
+      margin-bottom: 56px;
+      letter-spacing: .04em;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .step {
+      background: var(--bg3);
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      position: relative;
+      transition: border-color .2s;
+    }
+    .step:hover { border-color: var(--red-dim); }
+
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--red-dim);
+      margin-bottom: 16px;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .step-desc {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .step-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: .68rem;
+      padding: 3px 10px;
+      background: var(--bg4);
+      border: 1px solid var(--border);
+      color: var(--green);
+      letter-spacing: .05em;
+    }
+
+    /* ── COMANDO F8 ────────────────────────────────────────── */
+    .cmd-section {
+      padding: 72px 24px;
+      text-align: center;
+    }
+
+    .cmd-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 20px 28px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cmd-text {
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      color: var(--green);
+      letter-spacing: .05em;
+    }
+
+    .copy-btn {
+      background: var(--bg4);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .75rem;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: color .2s, border-color .2s;
+      letter-spacing: .05em;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--red); }
+    .copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+    .cmd-note {
+      margin-top: 16px;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    /* ── REQUISITOS ────────────────────────────────────────── */
+    .req-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 72px 24px;
+    }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      max-width: 800px;
+      margin: 40px auto 0;
+    }
+
+    .req-item {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .req-icon {
+      font-size: 1.4rem;
+      margin-top: 2px;
+    }
+
+    .req-name {
+      font-weight: 600;
+      font-size: .9rem;
+      margin-bottom: 3px;
+    }
+
+    .req-desc {
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--red); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .dl-btn { padding: 16px 28px; font-size: .9rem; }
+      .steps { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; }
+      .dl-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ═══════════════════════════════════════════════════ -->
+<section class="hero">
+  <p class="hero-eyebrow">Servidor FiveM RP — Argentina</p>
+
+  <h1 class="hero-title">
+    AL LIMITE<br><span>RP</span>
+  </h1>
+
+  <p class="hero-sub">
+    Instalá el launcher oficial, bajá los mods visuales y entrá al servidor en minutos.
+  </p>
+
+  <div class="rule"></div>
+
+  <a class="dl-btn" href="https://mega.nz/file/8TQxULRY#ZQ7Ic_4cEn5k6f5CVmasmwGVl1PMImkatcdSzqge8A8" download>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    Descargar Launcher
+  </a>
+
+  <p class="dl-meta">ALLimiteRP-Launcher.exe &nbsp;·&nbsp; Windows 10/11 &nbsp;·&nbsp; ~15 MB</p>
+
+  <div class="server-badge">
+    <span class="dot"></span>
+    Servidor online &nbsp;·&nbsp; 127.0.0.1:7014
+  </div>
+</section>
+
+<!-- ══ PASOS ══════════════════════════════════════════════════ -->
+<section class="steps-section">
+  <p class="section-label">Guia de instalacion</p>
+  <h2 class="section-title">Tres pasos para jugar</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Descargá el launcher</div>
+      <p class="step-desc">
+        Hacé clic en el botón de arriba y guardá el <code>.exe</code> en cualquier carpeta.
+        No necesitás instalar Python ni nada extra.
+      </p>
+      <span class="step-tag">Un solo archivo</span>
+    </div>
+
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Instalá los mods visuales</div>
+      <p class="step-desc">
+        Abrí el launcher, bajá el pack de MEGA con el botón integrado e instalá con la clave que te da el admin en Discord.
+      </p>
+      <span class="step-tag">NVE + Vortex</span>
+    </div>
+
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Abrí FiveM y conectate</div>
+      <p class="step-desc">
+        Hacé clic en <strong>Abrir FiveM</strong> desde el launcher.
+        En FiveM presioná <kbd>F8</kbd>, pegá el comando de conexión y listo.
+      </p>
+      <span class="step-tag">F8 → connect</span>
+    </div>
+
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Los mods se borran solos</div>
+      <p class="step-desc">
+        Al cerrar FiveM o el launcher, los archivos se eliminan automáticamente de tu PC.
+        Tu instalación de GTA queda intacta.
+      </p>
+      <span class="step-tag">Sin rastros</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMANDO ════════════════════════════════════════════════ -->
+<section class="cmd-section">
+  <p class="section-label">Conexion manual</p>
+  <h2 class="section-title" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:.04em;">
+    Comando F8
+  </h2>
+  <p style="color:var(--muted);font-size:.9rem;max-width:420px;margin:0 auto;">
+    Si preferís conectarte manualmente: abrí FiveM, presioná <kbd style="background:var(--bg3);border:1px solid var(--border);padding:2px 7px;font-size:.8rem;">F8</kbd> y escribí:
+  </p>
+
+  <div class="cmd-box">
+    <span class="cmd-text" id="cmd">connect 127.0.0.1:7014</span>
+    <button class="copy-btn" id="copyBtn" onclick="copyCmd()">[ copiar ]</button>
+  </div>
+
+  <p class="cmd-note">El launcher lo copia al portapapeles automáticamente cuando abrís FiveM.</p>
+</section>
+
+<!-- ══ REQUISITOS ═════════════════════════════════════════════ -->
+<section class="req-section">
+  <p class="section-label">Antes de empezar</p>
+  <h2 class="section-title" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:.04em;text-align:center;">
+    Requisitos
+  </h2>
+
+  <div class="req-grid">
+    <div class="req-item">
+      <span class="req-icon">🖥️</span>
+      <div>
+        <div class="req-name">Windows 10 / 11</div>
+        <p class="req-desc">El launcher solo funciona en Windows. No hay versión para Mac o Linux.</p>
+      </div>
+    </div>
+    <div class="req-item">
+      <span class="req-icon">🎮</span>
+      <div>
+        <div class="req-name">GTA V original</div>
+        <p class="req-desc">Necesitás tener GTA V instalado (Steam, Epic, Rockstar o disco).</p>
+      </div>
+    </div>
+    <div class="req-item">
+      <span class="req-icon">⚙️</span>
+      <div>
+        <div class="req-name">FiveM instalado</div>
+        <p class="req-desc">Descargalo gratis desde <a href="https://fivem.net" target="_blank" style="color:var(--red);">fivem.net</a> si todavía no lo tenés.</p>
+      </div>
+    </div>
+    <div class="req-item">
+      <span class="req-icon">📦</span>
+      <div>
+        <div class="req-name">~4 GB libres</div>
+        <p class="req-desc">El pack de mods visuales NVE + Vortex ocupa espacio temporalmente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+<footer>
+  <p>AL LIMITE RP &nbsp;·&nbsp; Servidor FiveM Argentina &nbsp;·&nbsp;
+    <!-- <a href="TU_LINK_DISCORD">Discord</a> &nbsp;·&nbsp; -->
+    <a href="https://mega.nz/file/8TQxULRY#ZQ7Ic_4cEn5k6f5CVmasmwGVl1PMImkatcdSzqge8A8" download>Descargar launcher</a>
+  </p>
+  <p style="margin-top:8px;font-size:.65rem;">
+    Los mods visuales NVE + Vortex son propiedad de sus respectivos autores.
+    Este launcher solo los instala temporalmente para uso en servidor privado.
+  </p>
+</footer>
+
+<script>
+  function copyCmd() {
+    const text = document.getElementById('cmd').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '[ copiado! ]';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '[ copiar ]';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
